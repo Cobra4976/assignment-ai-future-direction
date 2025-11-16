@@ -1,0 +1,75 @@
+TASK 1 REPORT – Dataset Acquisition and Preparation
+1. Introduction
+
+The first task of the practical implementation involved selecting, acquiring, and preparing a suitable dataset for building a machine learning model. For this project, the TrashNet dataset was chosen. This dataset is widely used for environmental AI applications such as waste classification, recycling automation, and smart bin systems. It provides realistic images of common waste materials and is ideal for training a deep learning model.
+
+2. Dataset Description
+
+The TrashNet dataset contains images of different waste categories. The version used in this project is the resized dataset (224×224) from the official GitHub repository.
+
+Dataset Categories
+
+The dataset consists of six folders, each representing a waste type:
+
+Cardboard
+
+Glass
+
+Metal
+
+Paper
+
+Plastic
+
+Trash
+
+Each folder contains multiple labeled images, making it a supervised learning dataset suitable for image classification tasks.
+
+3. Dataset Source and Download Method
+
+Because the original Kaggle version requires API authentication, the dataset was downloaded from the publicly accessible GitHub repository:
+
+Source:
+https://github.com/garythung/trashnet
+
+Download Method Used in Google Colab:
+
+!wget https://github.com/garythung/trashnet/archive/master.zip -O trashnet.zip
+!unzip -q trashnet.zip -d /content/data
+
+
+The dataset was then unzipped, and the dataset-resized.zip file inside was extracted into the working directory.
+
+4. Directory Structure After Extraction
+
+After properly extracting the dataset, the directory structure appears as follows:
+
+trashnet-master/
+└── data/
+    └── dataset-resized/
+        ├── cardboard/
+        ├── glass/
+        ├── metal/
+        ├── paper/
+        ├── plastic/
+        └── trash/
+
+
+This confirms that all image classes were successfully extracted and are ready for preprocessing and model training.
+
+5. Why This Dataset Is Suitable
+
+The TrashNet dataset was selected because:
+
+It contains real-world waste images.
+
+It has multiple balanced classes representing common recyclable materials.
+
+It is already labeled, eliminating the need for manual annotation.
+
+It is widely used in computer vision and sustainability research.
+
+The dataset supports CNNs, transfer learning, and deep learning experimentation.
+
+These features make it ideal for building and evaluating image-based classification systems.
+

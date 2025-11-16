@@ -1,0 +1,189 @@
+1. Introduction
+
+Task 2 focuses on designing a conceptual AI-driven IoT system for smart agriculture.
+The purpose of the system is to collect sensor data from a farm, transmit it through an IoT network, and apply AI models to support real-time decisions such as irrigation, fertilization, and crop yield prediction.
+
+This task is conceptual and does not require real hardware—only a clear demonstration of the system design and the AI components involved.
+
+2. Sensors Required for the Smart Agriculture System
+
+To collect meaningful data about the crop environment, the following sensors are required:
+
+A. Soil-Related Sensors
+
+Soil Moisture Sensor
+Measures water content in the soil to automate irrigation.
+
+Soil Temperature Sensor
+Helps determine crop growth conditions.
+
+Soil pH Sensor
+Ensures soil acidity levels are optimal for plant health.
+
+Soil Nutrient (NPK) Sensor
+Measures nitrogen, phosphorus, and potassium levels.
+
+B. Environmental Sensors
+
+Air Temperature Sensor (DHT22/DS18B20)
+Used to monitor ambient temperature.
+
+Humidity Sensor (DHT22)
+Important for disease prediction.
+
+Light Intensity Sensor (LDR / BH1750)
+Helps manage shading and grow-light systems.
+
+C. Additional Optional Sensors
+
+CO₂ Sensor – monitors greenhouse environments.
+
+Rainfall Sensor – detects precipitation.
+
+Wind Speed/Direction Sensor – useful for outdoor farms.
+
+These sensors feed data into the IoT system via microcontrollers such as ESP32, Arduino, or a Raspberry Pi gateway.
+
+3. Proposed AI Model for Crop Yield Prediction
+A. Input Data
+
+The AI model will use historical and real-time sensor data, including:
+
+Soil moisture
+
+Soil temperature
+
+Soil pH
+
+Soil nutrients (NPK)
+
+Air humidity
+
+Air temperature
+
+Light intensity
+
+Rainfall
+
+Previous crop yield records
+
+B. Model Type
+
+Regression-based Deep Learning Model
+
+Recommended models:
+
+Random Forest Regressor (simple, accurate)
+
+LSTM Neural Network (if using time-series sensor data)
+
+XGBoost (high performance for structured data)
+
+C. Example Model Architecture (LSTM)
+
+Input layer: multi-feature time-series data
+
+LSTM layer (64 units)
+
+Dense layer (32 units, ReLU)
+
+Output layer: numerical predicted crop yield
+
+D. Prediction Goal
+
+The model predicts:
+
+Expected yield per acre
+
+Crop health index
+
+Water usage efficiency
+
+This helps farmers optimize irrigation, fertilizer use, and harvesting schedules.
+
+4. Data Flow Diagram (AI + IoT System)
+
+Below is the conceptual flow of the entire system:
+
+               ┌─────────────────────┐
+               │   Sensors (Soil,    │
+               │ Temp, Humidity, NPK │
+               └─────────┬───────────┘
+                         │
+                         ▼
+               ┌─────────────────────┐
+               │  IoT Node (ESP32 /  │
+               │   Arduino Sensors)   │
+               └─────────┬───────────┘
+                         │  Sends Data
+                         ▼
+            ┌────────────────────────────┐
+            │ Edge Gateway (Raspberry Pi)│
+            │  - Preprocessing            │
+            │  - Basic analytics          │
+            └──────────┬─────────────────┘
+                       │ Sends to Cloud
+                       ▼
+        ┌────────────────────────────────────┐
+        │       Cloud / AI Server            │
+        │  - LSTM/CNN/Random Forest Model    │
+        │  - Crop Yield Prediction           │
+        │  - Irrigation Recommendation       │
+        └──────────┬────────────────────────┘
+                   │ Sends Results
+                   ▼
+            ┌─────────────────────────┐
+            │   Farmer Dashboard      │
+            │  - Mobile App           │
+            │  - Web App              │
+            └─────────────────────────┘
+
+5. Benefits of AI-Driven Smart Agriculture
+A. Improved Productivity
+
+AI predicts the best irrigation schedule, fertilizer usage, and harvesting time, improving yield.
+
+B. Resource Optimization
+
+Water and fertilizer are used more efficiently based on real-time sensor data.
+
+C. Early Problem Detection
+
+AI models detect:
+
+Water stress
+
+Nutrient deficiency
+
+Pest outbreaks
+
+Diseases
+
+before they become severe.
+
+D. Automation
+
+The system enables autonomous:
+
+Irrigation
+
+Climate control
+
+Fertilization
+
+reducing the need for manual labor.
+
+6. Conclusion
+
+Task 2 successfully outlines an AI-driven IoT smart agriculture concept.
+The report describes:
+
+The required sensors
+
+An appropriate AI model for predicting crop yield
+
+A complete IoT + AI data flow diagram
+
+The benefits of integrating AI with agriculture
+
+This conceptual design forms the foundation for real-world smart farming systems used today.

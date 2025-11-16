@@ -1,0 +1,64 @@
+Part 1 — Theoretical Analysis
+Q1 — How Edge AI reduces latency and enhances privacy (with example)
+
+Short answer (thesis): Edge AI pushes computation from centralized cloud servers to local devices (the “edge”), so inference happens near the data source. This reduces round-trip time (latency) and avoids sending raw sensitive data over the network, improving privacy.
+
+Why latency drops
+
+Network round-trip time (RTT) is eliminated or minimized because inference runs locally.
+
+No need to wait for server queuing, routing, or cloud autoscaling cold-starts.
+
+For time-critical tasks (collision avoidance, real-time control), local inference gives deterministic low-latency responses.
+
+Why privacy improves
+
+Raw sensor data (images, audio, biometric signals) stays on-device; only anonymized/aggregated results or model outputs are optionally transmitted.
+
+Reduces attack surface for eavesdropping and mitigates legal/regulatory risks from cross-border data transmission.
+
+Trade-offs
+
+Device compute & memory constraints require model compression/quantization and careful software engineering.
+
+Update/patch management becomes distributed (OTA updates needed).
+
+Some workflows still need cloud (heavy training, model aggregation, long-term analytics).
+
+Real-world example — Autonomous drones
+
+A drone doing obstacle avoidance and navigation runs object detection and SLAM locally (on an onboard embedded GPU/accelerator or an NPU). This prevents latency-induced collisions and keeps raw video on the drone (privacy for people accidentally filmed).
+
+Onboard inference enables sub-50ms decision loops required for fast maneuvers; sending frames to the cloud would add too much delay and unreliable connectivity.
+
+Q2 — Quantum AI vs Classical AI on optimization problems; industries that benefit
+
+What Quantum AI brings
+
+Quantum algorithms (e.g., Quantum Approximate Optimization Algorithm, QAOA) aim to explore large combinatorial solution spaces using quantum superposition and entanglement.
+
+For certain problem classes (some combinatorial optimization and sampling tasks), quantum approaches might explore solution spaces more efficiently than classical heuristics.
+
+Quantum computers are not general accelerators for all ML tasks — they’re promising for specific optimization and sampling subproblems and potentially for accelerating subroutines used by classical ML.
+
+How it compares to classical AI
+
+Classical AI: well-established, scalable on classical hardware (GPUs/TPUs), strong practical tools for training deep nets, gradient-based optimization, and heuristic search for combinatorial problems.
+
+Quantum AI: may offer asymptotic or empirical speedups for particular optimization/sampling tasks but is currently limited by noise, qubit counts, and error correction overhead.
+
+Hybrid approaches: near-term advantage likely from hybrid quantum-classical pipelines (use quantum for specific subproblems, classical for the rest).
+
+Industries likely to benefit most
+
+Logistics & supply chain: large-scale vehicle routing, scheduling, and allocation problems.
+
+Finance: portfolio optimization, risk modeling, and derivative pricing where sampling and optimization are critical.
+
+Chemistry / Materials / Pharma: quantum simulation of molecules and optimization of molecular structures.
+
+Energy / Grid optimization: large combinatorial planning for power distribution or resource allocation.
+
+Telecommunications: network optimization and resource allocation.
+
+Caveat: Practical, large-scale quantum advantage is still an active research area; classical algorithms and heuristics remain dominant today
